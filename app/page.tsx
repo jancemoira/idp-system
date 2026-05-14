@@ -1,65 +1,87 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from "../app/components/ui/card";
+import { Checkbox } from "../app/components/ui/checkbox";
+import { Progress } from "../app/components/ui/progress";
+
+export default function IDPTracker() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="p-6 bg-slate-50 min-h-screen space-y-6">
+      <header className="flex justify-between items-start">
+        <h1 className="text-2xl font-bold text-blue-900">DILG Professional Development Plan</h1>
+        
+        {/* Top Right: Employee Profile Box from Sketch */}
+        <Card className="w-80 shadow-md">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold uppercase">Employee Profile</CardTitle>
+          </CardHeader>
+          <CardContent className="text-sm space-y-1">
+            <p><strong>Name:</strong> MAY THERESA A. MALONGAYON</p>
+            <p><strong>Position:</strong> LGOO VI</p>
+            <p><strong>Salary Grade:</strong> 22</p>
+            <p><strong>Tenure (DILG):</strong> 21 Years</p>
+          </CardContent>
+        </Card>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Goal Dev Tracker Section */}
+        <Card className="md:col-span-3">
+          <CardHeader>
+            <CardTitle>Goal Development Tracker</CardTitle>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <GoalColumn title="Immediate (3-6 mo)" goals={["Attend LCCAP Training"]} />
+            <GoalColumn title="Short Term (7mo-2yr)" goals={["Effective Technical Assistance"]} />
+            <GoalColumn title="Long Term (2.1-5yr)" goals={["Mentor/Coach others"]} />
+          </CardContent>
+        </Card>
+
+        {/* Competency Framework Table (Bottom Section of Sketch) */}
+        <Card className="md:col-span-3 overflow-hidden">
+          <CardHeader className="bg-blue-900 text-white">
+            <CardTitle className="text-lg">DILG Competency Framework</CardTitle>
+          </CardHeader>
+          <table className="w-full text-sm border-collapse">
+            <thead className="bg-slate-100 border-b">
+              <tr>
+                <th className="p-3 text-left">Target Competency</th>
+                <th className="p-3 text-left">Activity Needed</th>
+                <th className="p-3 text-left">Support (Doc/Budget)</th>
+                <th className="p-3 text-left">Expected Completion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b hover:bg-slate-50">
+                <td className="p-3 font-medium">Customer Focus</td>
+                <td className="p-3 text-slate-600">Complaints Management Orientation</td>
+                <td className="p-3">Regional Order / N/A</td>
+                <td className="p-3">
+                  <div className="flex flex-col gap-1">
+                    <span>Dec 31, 2026</span>
+                    <Progress value={45} className="h-2" />
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function GoalColumn({ title, goals }: { title: string, goals: string[] }) {
+  return (
+    <div className="border p-4 rounded-lg bg-white shadow-sm">
+      <h3 className="font-bold border-b pb-2 mb-3 text-blue-800">{title}</h3>
+      {goals.map((g, i) => (
+        <div key={i} className="flex items-center space-x-2 mb-2">
+          <Checkbox id={`goal-${i}`} />
+          <label htmlFor={`goal-${i}`} className="text-sm">{g}</label>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dilg-blue: #0f172a; /* Custom DILG Dark Slate/Blue */
+  --color-dilg-gold: #d97706; /* Custom DILG Gold */
+}
+
+/* Tailwind v4 style adjustments */
+body {
+  background-color: var(--color-slate-50, #f8fafc);
+  color: var(--color-slate-900, #0f172a);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Custom table styling to match the sketch layout */
+.idp-table th {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: #64748b;
+  background-color: #f1f5f9;
+}
+
+.idp-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
